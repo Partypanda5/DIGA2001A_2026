@@ -2,84 +2,53 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 public class FPController : MonoBehaviour
 {
-    // Adds a heading called "Movement Settings" in the Unity Inspector.
     [Header("Movement Settings")]
-
-    // Controls how quickly the player moves.
     public float moveSpeed = 5f;
+    public float gravity = -9.81f;     // Controls the downward force applied to the player. The value is negative because gravity pulls the player down.
+    public float jumpHeight = 1.5f;
 
-    // Controls the downward force applied to the player.
-    // The value is negative because gravity pulls the player down.
-    public float gravity = -9.81f;
-
-
-    // Adds a heading called "Look Settings" in the Unity Inspector.
     [Header("Look Settings")]
-
-    // Stores a reference to the player's camera Transform.
     public Transform cameraTransform;
-
-    // Controls how sensitive the camera movement is.
     public float lookSensitivity = 2f;
-
-    // Limits how far the player can look up or down.
     public float verticalLookLimit = 90f;
 
+    [Header("Shooting")]
+    public GameObject bulletPrefab;
+    public Transform gunPoint;
+    public float bulletForce = 500f;
 
-    // Stores a reference to the CharacterController component.
+    [Header("Crouch Settings")]
+    public float crouchHeight = 1f;
+    public float standHeight = 2f;
+    public float crouchSpeed = 2.5f;
+    private float originalMoveSpeed;
+
     private CharacterController controller;
-
-    // Stores the player's movement input.
-    // The x value represents left and right movement.
-    // The y value represents forward and backward movement.
     private Vector2 moveInput;
-
-    // Stores the player's look input.
-    // The x value represents horizontal looking.
-    // The y value represents vertical looking.
     private Vector2 lookInput;
-
-    // Stores the player's current vertical movement, including gravity.
-    private Vector3 velocity;
-
-    // Stores the camera's current up-and-down rotation.
+    private Vector3 velocity;     // Stores the player's current vertical movement, including gravity.
     private float verticalRotation = 0f;
-
 
     // Awake runs once when the GameObject is first loaded.
     private void Awake()
     {
-        // Finds the CharacterController component attached to this GameObject
-        // and stores it in the controller variable.
         controller = GetComponent<CharacterController>();
-
-        // Locks the mouse cursor to the centre of the game window.
+        originalMoveSpeed = moveSpeed;
         Cursor.lockState = CursorLockMode.Locked;
-
-        // Hides the mouse cursor while the game is running.
         Cursor.visible = false;
     }
-
-
-    // Update runs once every frame.
     private void Update()
     {
-        // Calls the method responsible for moving the player.
         HandleMovement();
-
-        // Calls the method responsible for rotating the player and camera.
         HandleLook();
     }
 
-
-    // This method is called by the Input System when movement input changes.
     public void OnMove(InputAction.CallbackContext context)
     {
         // Reads the movement input as a Vector2.
         // For example, WASD or the left analogue stick.
         moveInput = context.ReadValue<Vector2>();
     }
-
 
     // This method is called by the Input System when look input changes.
     public void OnLook(InputAction.CallbackContext context)
@@ -88,7 +57,6 @@ public class FPController : MonoBehaviour
         // For example, mouse movement or the right analogue stick.
         lookInput = context.ReadValue<Vector2>();
     }
-
 
     // Handles the player's movement and gravity.
     public void HandleMovement()
@@ -151,5 +119,54 @@ public class FPController : MonoBehaviour
 
         // Rotates the entire player GameObject left and right.
         transform.Rotate(Vector3.up * mouseX);
+    }
+
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        if (context.performed && controller.isGrounded) // Check that the Jump action was successfully performed and that the player is currently standing on the ground.
+        {
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity); // Calculates the upward speed needed for the player to reach the chosen jump height while accounting for gravity.
+        }
+    }
+
+    public void OnShoot(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            Shoot();
+        }
+    }
+
+    private void Shoot()
+    {
+        if (bulletPrefab != null && gunPoint != null)
+        {
+            GameObject bullet = Instantiate(
+                bulletPrefab,
+                gunPoint.position,
+                gunPoint.rotation
+            );
+
+            Rigidbody rb = bullet.GetComponent<Rigidbody>();
+
+            if (rb != null)
+            {
+                rb.AddForce(gunPoint.forward * bulletForce); // Adjust force value as needed
+            }
+        }
+    }
+
+    public void OnCrouch(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            controller.height = crouchHeight;
+            moveSpeed = crouchSpeed;
+        }
+        else if (context.canceled)
+        {
+            controller.height = standHeight;
+            moveSpeed = originalMoveSpeed;
+        }
     }
 }
