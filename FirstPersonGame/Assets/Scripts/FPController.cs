@@ -61,32 +61,25 @@ public class FPController : MonoBehaviour
     // Handles the player's movement and gravity.
     public void HandleMovement()
     {
-        // Creates a movement direction using the player's local directions.
-        // moveInput.x controls movement to the left and right.
-        // moveInput.y controls movement forwards and backwards.
+        // Creates the horizontal movement direction.
         Vector3 move =
             transform.right * moveInput.x +
             transform.forward * moveInput.y;
 
-        // Moves the CharacterController in the chosen direction.
-        // moveSpeed controls the movement speed.
-        // Time.deltaTime keeps movement consistent across different frame rates.
+        // Moves the player horizontally.
         controller.Move(move * moveSpeed * Time.deltaTime);
 
-        // Checks whether the player is standing on the ground
-        // and whether their vertical velocity is currently downward.
+        // Keeps the player connected to the ground.
         if (controller.isGrounded && velocity.y < 0)
         {
-            // Applies a small downward force to keep the player
-            // connected to the ground.
             velocity.y = -2f;
-
-            // Adds gravity to the player's vertical velocity.
-            velocity.y += gravity * Time.deltaTime;
-
-            // Moves the player vertically using the velocity value.
-            controller.Move(velocity * Time.deltaTime);
         }
+
+        // Gravity must run every frame, not only while grounded.
+        velocity.y += gravity * Time.deltaTime;
+
+        // Applies the vertical movement for jumping and falling.
+        controller.Move(velocity * Time.deltaTime);
     }
 
 
