@@ -36,7 +36,16 @@
                 {
                     "name": "Crouch",
                     "type": "Button",
-                    "id": "76d173aa-bf64-4f94-85c2-1e6e086bf6dc",
+                    "id": "5e0115ba-74ae-4a70-9c65-04c64e3d0709",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PickUp",
+                    "type": "Button",
+                    "id": "1dd5ed94-fdbd-4751-a8b5-aee5904adfb2",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -244,12 +253,45 @@
                 },
                 {
                     "name": "",
-                    "id": "4d693d84-2348-47c6-8ec7-e19663a1b18b",
+                    "id": "6bd047cc-fcf8-47be-91ad-f4223c2e939c",
                     "path": "<Keyboard>/ctrl",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Crouch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "29f74381-fdbc-4bdc-a396-6b008a57c477",
+                    "path": "<Gamepad>/rightShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Crouch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0d4521c0-d547-4d3d-ab43-82e33ee71573",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PickUp",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c6004a3e-2eff-4225-8787-ea6446ac7e1f",
+                    "path": "<Gamepad>/buttonEast",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PickUp",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
