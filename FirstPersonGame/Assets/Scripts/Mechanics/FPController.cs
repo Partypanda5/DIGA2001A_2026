@@ -197,6 +197,7 @@ public class FPController : MonoBehaviour
                 {
                     pickUp.PickUp(holdPoint);
                     heldObject = pickUp;
+                    //edit how to pick up
                 }
             }
         }
@@ -206,7 +207,6 @@ public class FPController : MonoBehaviour
             heldObject = null;
         }
     }
-
 
     public void OnThrow(InputAction.CallbackContext context)
     {
