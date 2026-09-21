@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 public class FPController : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -27,6 +28,8 @@ public class FPController : MonoBehaviour
     public float pickupRange = 3f;
     public Transform holdPoint;
     private PickUpObject heldObject;
+    public TMP_Text pickupText;
+
 
     [Header("Throw Settings")]
     public float throwForce = 10f;
@@ -60,6 +63,22 @@ public class FPController : MonoBehaviour
         {
             heldObject.MoveToHoldPoint(holdPoint.position);
         }
+
+        Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
+
+        if (Physics.Raycast(ray, out RaycastHit hit, pickupRange))
+        {
+            PickUpObject pickUp = hit.collider.GetComponent<PickUpObject>(); //show names of pickupables only
+
+            if (pickUp != null)
+            {
+                pickupText.text = pickUp.gameObject.name;
+                return;
+            }
+        }
+
+        // Clear text if not looking at a pickup
+        pickupText.text = "";
     }
     public void OnMove(InputAction.CallbackContext context)
     {
